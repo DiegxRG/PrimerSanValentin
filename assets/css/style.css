@@ -1,101 +1,159 @@
-@import url("https://fonts.googleapis.com/css?family=Sacramento");
+/* ========================================
+   CARTA SAN VALENTÍN - TEMA MORADO 💜
+   Diseño Premium con Animaciones Románticas
+======================================== */
 
-#card {
-  height: 500px;
-  width: 800px;
-  margin: 5em auto;
-  position: fixed;
-  top: -15px;
-  left: 25%;
-  display: flex;
-  visibility: hidden;
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&family=Sacramento&display=swap");
+
+/* ========================================
+   VARIABLES DE COLOR - TEMA MORADO
+======================================== */
+:root {
+  /* Paleta Morada Principal */
+  --primary-purple: #9B59B6;
+  --light-purple: #D7BDE2;
+  --lighter-purple: #EBD4F0;
+  --dark-purple: #6C3483;
+  --darker-purple: #512E5F;
+
+  /* Acentos Románticos */
+  --accent-pink: #F8BBD0;
+  --accent-gold: #FFD700;
+  --soft-white: #FFF5F9;
+
+  /* Gradientes */
+  --gradient-main: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-purple: linear-gradient(135deg, #9B59B6 0%, #D7BDE2 100%);
+  --gradient-romantic: linear-gradient(135deg, #F8BBD0 0%, #9B59B6 100%);
+
+  /* Tipografía */
+  --font-elegant: 'Playfair Display', serif;
+  --font-modern: 'Montserrat', sans-serif;
+  --font-romantic: 'Sacramento', cursive;
+
+  /* Sombras */
+  --shadow-soft: 0 4px 20px rgba(155, 89, 182, 0.15);
+  --shadow-medium: 0 8px 30px rgba(155, 89, 182, 0.25);
+  --shadow-strong: 0 15px 50px rgba(155, 89, 182, 0.35);
 }
 
-/* Estilos para dispositivos móviles */
-@media only screen and (max-width: 600px) {
-  #card {
-    width: 90%; /* Reducir el ancho para dispositivos móviles */
-    height: auto; /* Permitir que la altura se ajuste automáticamente */
-    margin: 2em auto; /* Ajustar el margen */
-    position: static; /* Cambiar la posición a estática para que no sea fija */
-    visibility: none; /* Hacer que el elemento sea visible */
-    top: 50px;
-  }
-
-  .side.side.one {
-    display: none;
-  }
-
-  #card p {
-    padding-left: 0 !important; /* Eliminar el relleno a la izquierda en dispositivos móviles */
-    padding-right: 0 !important; /* Eliminar el relleno a la derecha en dispositivos móviles */
-    font-size: 1.3em !important;
-  }
-
-  .valentines-day {
-    position: fixed;
-    top: 15%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-}
-
-#card h2 {
-  font-size: 3em;
+/* ========================================
+   RESET Y CONFIGURACIÓN BASE
+======================================== */
+* {
   margin: 0;
-  color: pink;
-  text-align: center;
-}
-
-#card p {
-  font-size: 1.5em;
-  text-align: justify;
-  padding-left: 30px; /* Espacio en blanco a la izquierda */
-  padding-right: 30px; /* Espacio en blanco a la derecha */
-}
-
-.side {
-  background: #eee;
-  height: 550px;
-  width: 400px;
-  padding: 10px;
-}
-
-.side.one {
-  width: 320px;
-  transform: skew(10deg, 20deg);
-  background: linear-gradient(90deg, #fff, #fff 40%, #ddd);
-  display: flex; /* Utiliza flexbox para centrar el corazón verticalmente */
-  justify-content: center; /* Centra horizontalmente el contenido */
-  align-items: center; /* Centra verticalmente el contenido */
-  transform: skew(10deg, 20deg);
-  position: relative;
-  overflow: hidden;
-}
-
-.side.two {
-  transform: skew(10deg, -15deg);
-  background: linear-gradient(-90deg, #fff, #fff 40%, #f0f0f0);
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-  font-family: "Sacramento", cursive;
-  background-color: #f1e3d3;
+  font-family: var(--font-modern);
+  background: linear-gradient(135deg, #f5e3f0 0%, #e8d4f0 50%, #d7c4e8 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  color: var(--darker-purple);
+}
+
+/* ========================================
+   SISTEMA DE PARTÍCULAS ROMÁNTICAS
+======================================== */
+#particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
   overflow: hidden;
 }
 
-.valentines-day {
-  position: relative;
+/* ========================================
+   CONTROL DE MÚSICA (DISCRETO)
+======================================== */
+.music-control {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: var(--gradient-purple);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  box-shadow: var(--shadow-medium);
+  z-index: 1000;
+  transition: all 0.3s ease;
+  opacity: 0;
+  animation: fadeInMusic 0.5s ease 3s forwards;
+}
+
+@keyframes fadeInMusic {
+  to {
+    opacity: 1;
+  }
+}
+
+.music-control:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-strong);
+}
+
+.music-control i {
+  color: white;
+  font-size: 24px;
+  transition: transform 0.3s ease;
+}
+
+.music-control.playing i {
+  animation: pulse 1.5s ease infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .music-control {
+    width: 50px;
+    height: 50px;
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .music-control i {
+    font-size: 20px;
+  }
+}
+
+/* ========================================
+   SOBRE ANIMADO - PANTALLA DE INICIO
+======================================== */
+.valentines-day {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 100;
+  transition: opacity 0.5s ease;
 }
 
 .envelope {
   position: relative;
-  filter: drop-shadow(0 0 25px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 0 25px rgba(155, 89, 182, 0.4));
 }
 
 .envelope:before {
@@ -103,7 +161,7 @@ body {
   position: absolute;
   width: 254px;
   height: 254px;
-  background-color: #ff9494;
+  background: var(--gradient-purple);
   transform: rotate(-45deg);
   border-radius: 0 15px 0 0;
   left: -37px;
@@ -113,7 +171,7 @@ body {
 .envelope:after {
   content: "";
   position: absolute;
-  background-color: #ff9494;
+  background: var(--primary-purple);
   width: 360px;
   height: 225px;
   left: -90px;
@@ -129,7 +187,7 @@ body {
   left: 0;
   transform: rotate(-45deg);
   width: 180px;
-  filter: drop-shadow(0 -10px 25px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 -10px 25px rgba(224, 25, 17, 0.4));
   transition: 0.5s;
 }
 
@@ -157,7 +215,7 @@ body {
   position: absolute;
   width: 0;
   height: 0;
-  border-right: 190px solid #fbd2d2;
+  border-right: 190px solid var(--lighter-purple);
   border-top: 113px solid transparent;
   border-bottom: 113px solid transparent;
   top: 44px;
@@ -170,7 +228,7 @@ body {
   position: absolute;
   width: 0;
   height: 0;
-  border-left: 190px solid #fbd2d2;
+  border-left: 190px solid var(--lighter-purple);
   border-top: 113px solid transparent;
   border-bottom: 113px solid transparent;
   top: -113px;
@@ -182,7 +240,7 @@ body {
   height: 0;
   position: absolute;
   content: "";
-  border-bottom: 150px solid #fce7e9;
+  border-bottom: 150px solid var(--soft-white);
   border-right: 180px solid transparent;
   border-left: 180px solid transparent;
   top: -36px;
@@ -191,7 +249,7 @@ body {
 
 .text {
   position: absolute;
-  font-family: arial;
+  font-family: Arial, sans-serif;
   letter-spacing: 3.5px;
   text-align: center;
   color: white;
@@ -199,6 +257,32 @@ body {
   top: 80px;
   left: 15px;
   transition: 0.5s;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tap-hint {
+  position: absolute;
+  bottom: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-modern);
+  font-size: 18px;
+  color: var(--dark-purple);
+  animation: bounce 2s infinite;
+  white-space: nowrap;
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-10px);
+  }
 }
 
 .valentines-day:hover .heart {
@@ -209,37 +293,749 @@ body {
   transform: translateY(-50px);
 }
 
-.side.one .fa-heart {
-  font-size: 8em;
-  color: red;
-  animation: pulseHeart 1s ease-in-out infinite alternate;
-  cursor: default;
+/* Mobile estilos del sobre */
+@media (max-width: 768px) {
+  .valentines-day {
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+
+  .tap-hint {
+    font-size: 16px;
+    bottom: -100px;
+  }
+}
+
+/* ========================================
+   TARJETA PRINCIPAL (Oculta al inicio)
+======================================== */
+.main-card-container {
+  opacity: 0;
+  visibility: hidden;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+  z-index: 10;
+}
+
+.main-card-container.visible {
+  opacity: 1;
+  visibility: visible;
+  animation: fadeInCard 1s ease;
+}
+
+@keyframes fadeInCard {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ========================================
+   PORTADA DE LA TARJETA
+======================================== */
+.card-cover {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.cover-content {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  padding: 60px 40px;
+  border-radius: 30px;
+  box-shadow: var(--shadow-strong);
+  border: 2px solid rgba(155, 89, 182, 0.2);
+}
+
+.pulse-heart {
+  font-size: 120px;
+  color: var(--primary-purple);
+  animation: pulseHeart 1.5s ease-in-out infinite alternate;
+  margin-bottom: 30px;
+  display: block;
 }
 
 @keyframes pulseHeart {
   0% {
     transform: scale(1);
   }
+
   100% {
     transform: scale(1.2);
   }
 }
 
-/* Estilos para dispositivos móviles */
-@media screen and (max-width: 600px) {
-  #card {
-    width: 90%;
-    max-width: 90%;
-    margin: 2em auto;
+.cover-title {
+  font-family: var(--font-romantic);
+  font-size: 72px;
+  color: var(--primary-purple);
+  margin-bottom: 15px;
+}
+
+.cover-subtitle {
+  font-family: var(--font-modern);
+  font-size: 24px;
+  color: var(--dark-purple);
+  font-weight: 300;
+}
+
+@media (max-width: 768px) {
+  .cover-content {
+    padding: 40px 30px;
   }
 
-  .side {
-    width: 90%;
-    max-width: 90%;
-    margin: 0 auto;
+  .pulse-heart {
+    font-size: 80px;
   }
 
-  .text {
-    font-size: 1em; /* Ajuste del tamaño de fuente */
+  .cover-title {
+    font-size: 48px;
+  }
+
+  .cover-subtitle {
+    font-size: 18px;
+  }
+}
+
+/* ========================================
+   ESTILOS GENERALES DE SECCIONES
+======================================== */
+section {
+  margin: 60px 0;
+  padding: 40px 20px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(155, 89, 182, 0.1);
+}
+
+.section-title {
+  font-family: var(--font-elegant);
+  font-size: 42px;
+  text-align: center;
+  color: var(--primary-purple);
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: var(--gradient-purple);
+  margin: 15px auto 0;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  section {
+    margin: 40px 0;
+    padding: 30px 15px;
+  }
+
+  .section-title {
+    font-size: 32px;
+  }
+}
+
+/* ========================================
+   MENSAJE PERSONAL
+======================================== */
+.personal-message {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.message-content {
+  width: 100%;
+}
+
+.message-text {
+  font-family: var(--font-modern);
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--darker-purple);
+}
+
+.message-text p {
+  margin-bottom: 25px;
+  text-align: justify;
+}
+
+.greeting {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.highlight {
+  color: var(--primary-purple);
+  font-weight: 600;
+  font-family: var(--font-romantic);
+  font-size: 28px;
+}
+
+.special-question {
+  font-size: 24px !important;
+  text-align: center !important;
+  color: var(--primary-purple);
+  font-weight: 600;
+  padding: 30px;
+  background: var(--gradient-romantic);
+  border-radius: 20px;
+  color: white !important;
+  margin: 40px 0 !important;
+}
+
+.heart-icon {
+  display: inline-block;
+  animation: heartBeat 1.5s infinite;
+}
+
+@keyframes heartBeat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  25% {
+    transform: scale(1.2);
+  }
+
+  50% {
+    transform: scale(1);
+  }
+}
+
+.signature {
+  text-align: center !important;
+  font-size: 20px;
+  margin-top: 40px !important;
+}
+
+.name {
+  font-family: var(--font-romantic);
+  font-size: 36px;
+  color: var(--primary-purple);
+  display: block;
+  margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+  .message-text {
+    font-size: 16px;
+  }
+
+  .greeting {
+    font-size: 18px;
+  }
+
+  .highlight {
+    font-size: 24px;
+  }
+
+  .special-question {
+    font-size: 20px !important;
+    padding: 20px;
+  }
+
+  .name {
+    font-size: 28px;
+  }
+}
+
+/* ========================================
+   GALERÍA DE FOTOS
+======================================== */
+.photo-gallery {
+  overflow: hidden;
+  position: relative;
+}
+
+.gallery-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 20px 0;
+}
+
+.gallery-track {
+  display: flex;
+  transition: transform 0.5s ease;
+  gap: 30px;
+  padding: 0 10px;
+}
+
+.photo-card {
+  min-width: calc(33.333% - 20px);
+  flex-shrink: 0;
+}
+
+.polaroid {
+  background: white;
+  padding: 15px;
+  padding-bottom: 60px;
+  border-radius: 5px;
+  box-shadow: var(--shadow-medium);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.polaroid:hover {
+  transform: translateY(-10px) rotate(2deg);
+  box-shadow: var(--shadow-strong);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 3px;
+  display: block;
+}
+
+.photo-caption {
+  margin-top: 15px;
+  text-align: center;
+  font-family: var(--font-romantic);
+  font-size: 20px;
+  color: var(--dark-purple);
+}
+
+/* Controles de navegación */
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--gradient-purple);
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-medium);
+}
+
+.gallery-nav:hover {
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: var(--shadow-strong);
+}
+
+.gallery-nav.prev {
+  left: 10px;
+}
+
+.gallery-nav.next {
+  right: 10px;
+}
+
+.gallery-nav i {
+  font-size: 20px;
+}
+
+/* Indicadores */
+.gallery-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--light-purple);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.indicator.active {
+  background: var(--primary-purple);
+  transform: scale(1.3);
+}
+
+/* Mobile Galería */
+@media (max-width: 768px) {
+  .photo-card {
+    min-width: calc(100% - 20px);
+  }
+
+  .polaroid img {
+    height: 250px;
+  }
+
+  .gallery-nav {
+    width: 40px;
+    height: 40px;
+  }
+
+  .gallery-nav i {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .polaroid img {
+    height: 200px;
+  }
+}
+
+/* ========================================
+   TIMELINE DE LA RELACIÓN
+======================================== */
+.love-timeline {
+  position: relative;
+}
+
+.timeline {
+  position: relative;
+  padding: 20px 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--gradient-purple);
+}
+
+.timeline-item {
+  display: flex;
+  margin-bottom: 50px;
+  position: relative;
+  align-items: center;
+}
+
+.timeline-item:nth-child(odd) {
+  flex-direction: row;
+}
+
+.timeline-item:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.timeline-icon {
+  width: 60px;
+  height: 60px;
+  background: var(--gradient-purple);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  box-shadow: var(--shadow-medium);
+}
+
+.timeline-icon i {
+  color: white;
+  font-size: 24px;
+}
+
+.timeline-content {
+  width: 45%;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: var(--shadow-soft);
+  border: 2px solid var(--light-purple);
+  transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+}
+
+.timeline-date {
+  font-family: var(--font-elegant);
+  font-size: 20px;
+  color: var(--primary-purple);
+  margin-bottom: 10px;
+}
+
+.timeline-description {
+  font-family: var(--font-modern);
+  font-size: 16px;
+  color: var(--darker-purple);
+  line-height: 1.6;
+}
+
+/* Mobile Timeline */
+@media (max-width: 768px) {
+  .timeline::before {
+    left: 30px;
+  }
+
+  .timeline-item {
+    flex-direction: column !important;
+    align-items: flex-start;
+    padding-left: 70px;
+  }
+
+  .timeline-icon {
+    left: 30px;
+    transform: translateX(-50%);
+  }
+
+  .timeline-content {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   CONTADOR DE DÍAS JUNTOS
+======================================== */
+.days-together {
+  text-align: center;
+  background: var(--gradient-romantic) !important;
+  color: white;
+  padding: 60px 20px !important;
+}
+
+.counter-content h3 {
+  font-family: var(--font-elegant);
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.days-counter {
+  margin: 30px 0;
+}
+
+.days-number {
+  font-family: var(--font-elegant);
+  font-size: 80px;
+  font-weight: bold;
+  display: block;
+  color: var(--accent-gold);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  animation: countPulse 2s ease infinite;
+}
+
+@keyframes countPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.days-label {
+  font-family: var(--font-modern);
+  font-size: 20px;
+  display: block;
+  margin-top: 10px;
+}
+
+.counter-subtitle {
+  font-family: var(--font-romantic);
+  font-size: 32px;
+  margin-top: 20px;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .days-number {
+    font-size: 60px;
+  }
+
+  .counter-content h3 {
+    font-size: 22px;
+  }
+
+  .counter-subtitle {
+    font-size: 24px;
+  }
+}
+
+/* ========================================
+   MENSAJE FINAL
+======================================== */
+.final-message {
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.final-content {
+  padding: 40px;
+}
+
+.final-title {
+  font-family: var(--font-romantic);
+  font-size: 72px;
+  color: var(--primary-purple);
+  margin-bottom: 30px;
+  animation: glow 2s ease infinite;
+}
+
+@keyframes glow {
+
+  0%,
+  100% {
+    text-shadow: 0 0 20px rgba(155, 89, 182, 0.5),
+      0 0 30px rgba(155, 89, 182, 0.3);
+  }
+
+  50% {
+    text-shadow: 0 0 30px rgba(155, 89, 182, 0.8),
+      0 0 40px rgba(155, 89, 182, 0.5);
+  }
+}
+
+.final-text {
+  font-family: var(--font-modern);
+  font-size: 22px;
+  color: var(--darker-purple);
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.heart-animation {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  font-size: 48px;
+}
+
+.heart-animation i {
+  color: var(--primary-purple);
+  animation: floatHeart 3s ease infinite;
+}
+
+.heart-animation i:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.heart-animation i:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes floatHeart {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@media (max-width: 768px) {
+  .final-title {
+    font-size: 48px;
+  }
+
+  .final-text {
+    font-size: 18px;
+  }
+
+  .heart-animation {
+    font-size: 36px;
+    gap: 20px;
+  }
+}
+
+/* ========================================
+   ANIMACIONES DE PARTÍCULAS
+======================================== */
+.particle {
+  position: absolute;
+  pointer-events: none;
+}
+
+.petal {
+  width: 10px;
+  height: 10px;
+  background: var(--accent-pink);
+  border-radius: 50% 0 50% 0;
+  opacity: 0.7;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.floating-heart {
+  font-size: 20px;
+  color: var(--primary-purple);
+  opacity: 0.6;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   UTILIDADES
+======================================== */
+.fade-in {
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.8s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

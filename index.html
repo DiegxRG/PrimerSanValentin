@@ -4,41 +4,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Una carta especial para un San Valentín inolvidable">
     <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <title>Feliz San Valentín</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&family=Sacramento&display=swap"
+        rel="stylesheet">
+    <title>Feliz San Valentín 💜</title>
 </head>
 
 <body>
-    <div class="valentines-day">
+    <!-- Particles Container for Romantic Effects -->
+    <div id="particles-container"></div>
+
+    <!-- Music Player (Discrete) -->
+    <div class="music-control" id="musicControl">
+        <i class="fas fa-music"></i>
+    </div>
+
+    <!-- ========================================
+         SOBRE ANIMADO - Pantalla de Inicio
+    ======================================== -->
+    <div class="valentines-day" id="envelope-container">
         <div class="envelope"></div>
         <div class="heart"></div>
         <div class="text">¡FELIZ DÍA DE<br>SAN VALENTÍN!</div>
         <div class="front"></div>
+        <div class="tap-hint">Toca el sobre 💜</div>
     </div>
 
-    <div id="card">
-        <div class="side one">
-            <i class="fas fa-heart"></i>
-        </div>
-        <div class="side two">
-            <h2>🌷🌷🌷</h2>
-            <p>Querido(a) [nombre],</p>
-            <p>
-                En este San Valentín, quiero recordarte lo especial que eres. Cada sonrisa compartida, cada momento
-                juntos es un tesoro. Eres una persona maravillosa, tanto por dentro como por fuera. Valoro cada instante
-                compartido. Gracias por ser quien eres. 🫶
-            </p>
-            <p>
-                ¡Feliz San Valentín!
-            </p>
-            <p>
-                Con cariño,<br>
-                [nombre]
-            </p>
-        </div>
+    <!-- ========================================
+         TARJETA PRINCIPAL - Se muestra al abrir
+    ======================================== -->
+    <div id="main-card" class="main-card-container">
+
+        <!-- Portada de la Tarjeta -->
+        <section class="card-cover">
+            <div class="cover-content">
+                <i class="fas fa-heart pulse-heart"></i>
+                <h1 class="cover-title">Para Ti 💜</h1>
+                <p class="cover-subtitle">Con todo mi amor</p>
+            </div>
+        </section>
+
+        <!-- Mensaje Personal -->
+        <section class="personal-message">
+            <div class="message-content">
+                <h2 class="section-title">Mi Amor 🌹</h2>
+                <div class="message-text">
+                    <p class="greeting">Querida <span class="highlight">Christina</span>,</p>
+
+                    <p>
+                        Hoy es nuestro primer 14 de febrero juntos, y quiero que sepas lo especial que eres para mí.
+                        Desde aquel 27 de septiembre cuando fui a tu casa con flores (y mucha vergüenza 😅), supe que
+                        contigo todo sería diferente. Cada día a tu lado ha sido una aventura llena de risas,
+                        momentos únicos y recuerdos que guardo en mi corazón. 💜
+                    </p>
+
+                    <p>
+                        Eres mi persona favorita, la que hace que hasta un pie de manzana "feo" se convierta en el mejor
+                        recuerdo 🥧. Gracias por cada detalle que me has dado: mi cumpleaños, el polo del Barcelona que
+                        tanto
+                        amo, y por compartir conmigo Halloween, Navidad, Año Nuevo... cada momento a tu lado es
+                        especial. 🌟
+                    </p>
+
+                    <p>
+                        Me haces feliz de maneras que nunca imaginé. Eres hermosa por dentro y por fuera, divertida,
+                        cariñosa, y la persona con la que quiero seguir haciendo miles de recuerdos. Gracias por ser
+                        mi novia, mi mejor amiga, mi todo. Te amo más de lo que las palabras pueden expresar. ❤️
+                    </p>
+
+                    <p class="special-question">
+                        ¿Quieres ser mi Valentín hoy y siempre? Porque yo ya soy tuyo 💜
+                        <span class="heart-icon">💜</span>
+                    </p>
+
+                    <p class="signature">
+                        Con todo mi amor,<br>
+                        <span class="name">Diego</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galería de Fotos -->
+        <section class="photo-gallery">
+            <h2 class="section-title">Nuestros Momentos Especiales 📸</h2>
+
+            <div class="gallery-container">
+                <div class="gallery-track" id="galleryTrack">
+
+                    <!-- Foto 1 - img2.png es la principal -->
+                    <div class="photo-card">
+                        <div class="polaroid">
+                            <img src="assets/img/img2.png" alt="Nuestra foto principal" loading="lazy">
+                            <div class="photo-caption">
+                                Nosotros 💜
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Foto 2 -->
+                    <div class="photo-card">
+                        <div class="polaroid">
+                            <img src="assets/img/img1.png" alt="Momento especial juntos" loading="lazy">
+                            <div class="photo-caption">
+                                Juntos 💕
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Foto 3 -->
+                    <div class="photo-card">
+                        <div class="polaroid">
+                            <img src="assets/img/img3.png" alt="Recuerdo especial" loading="lazy">
+                            <div class="photo-caption">
+                                Mis momentos favoritos contigo 🌹
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Foto 4 -->
+                    <div class="photo-card">
+                        <div class="polaroid">
+                            <img src="assets/img/img4.png" alt="Momentos únicos" loading="lazy">
+                            <div class="photo-caption">
+                                Contigo todo es mejor ✨
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Foto 5 -->
+                    <div class="photo-card">
+                        <div class="polaroid">
+                            <img src="assets/img/img5.png" alt="Nuestros recuerdos" loading="lazy">
+                            <div class="photo-caption">
+                                Cada momento es especial 💜
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Foto 6 -->
+                    <div class="photo-card">
+                        <div class="polaroid">
+                            <img src="assets/img/img6.png" alt="Amor verdadero" loading="lazy">
+                            <div class="photo-caption">
+                                Mi persona favorita 🌟
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Controles de Galería -->
+                <button class="gallery-nav prev" id="prevBtn" aria-label="Foto anterior">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="gallery-nav next" id="nextBtn" aria-label="Foto siguiente">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <!-- Indicadores -->
+                <div class="gallery-indicators" id="indicators"></div>
+            </div>
+        </section>
+
+        <!-- Timeline de Nuestra Relación -->
+        <section class="love-timeline">
+            <h2 class="section-title">Nuestra Historia 💕</h2>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-date">27 de Septiembre 2025</h3>
+                        <p class="timeline-description">
+                            Nuestra primera cita. Diego llegó a casa de Christina con flores y mucha vergüenza.
+                            Ese día comenzó todo 🌹
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-date">Octubre 2025</h3>
+                        <p class="timeline-description">
+                            Christina le dio a Diego un polo del Barcelona que le encantó.
+                            Un detalle que quedó en el corazón ⚽💙❤️
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-ghost"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-date">31 de Octubre 2025</h3>
+                        <p class="timeline-description">
+                            Halloween juntos. Hicieron un pie de manzana (que quedó feo 😅),
+                            pero pasaron una noche perfecta viendo películas 🎃
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-date">3 de Diciembre 2025</h3>
+                        <p class="timeline-description">
+                            Christina le hizo el cumpleaños a Diego.
+                            Un momento inolvidable 🎂💕
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-champagne-glasses"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-date">Navidad y Año Nuevo</h3>
+                        <p class="timeline-description">
+                            Pasaron juntos sus primeras fiestas de fin de año.
+                            El comienzo de muchas tradiciones 🎄🎆
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-date">14 de Febrero 2026</h3>
+                        <p class="timeline-description">
+                            Su primer San Valentín juntos... ¡y van muchos más! 💜
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contador de Días Juntos -->
+        <section class="days-together">
+            <div class="counter-content">
+                <h3>Llevamos juntos</h3>
+                <div class="days-counter" id="daysCounter">
+                    <span class="days-number" id="daysNumber">0</span>
+                    <span class="days-label">días increíbles</span>
+                </div>
+                <p class="counter-subtitle">...y contando 💜</p>
+            </div>
+        </section>
+
+        <!-- Mensaje Final -->
+        <section class="final-message">
+            <div class="final-content">
+                <h2 class="final-title">Te Amo 💜</h2>
+                <p class="final-text">
+                    Gracias por hacer de cada día una aventura especial.<br>
+                    ¡Feliz San Valentín, mi amor!
+                </p>
+                <div class="heart-animation">
+                    <i class="fas fa-heart"></i>
+                    <i class="fas fa-heart"></i>
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+        </section>
+
     </div>
+
+    <!-- Footer con Créditos -->
+    <footer style="text-align: center; padding: 40px 20px; color: #6C3483; font-family: 'Montserrat', sans-serif;">
+        <p style="margin: 10px 0; font-size: 14px;">
+            💜 Desarrollado con amor por <strong>Diego Ramos Gonzales</strong>
+        </p>
+        <p style="margin: 10px 0; font-size: 12px; opacity: 0.8;">
+            San Valentín 2026
+        </p>
+    </footer>
+
+    <!-- Audio de Fondo -->
+    <!-- ✏️ OPCIONAL: Agrega tu canción romántica favorita -->
+    <!-- Reemplaza el src con la URL de tu archivo MP3 -->
+    <audio id="bgMusic" loop preload="none">
+        <source src="assets/music/background.mp3" type="audio/mpeg">
+    </audio>
 
     <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js'></script>
     <script src="assets/js/main.js"></script>
